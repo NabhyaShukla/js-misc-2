@@ -3,9 +3,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Map Array Function</title>
+
+    <style>
+        button{
+            margin: 10px;
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: lightblue;
+            color: rgb(60, 76, 213);
+            font-weight: bolder;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        button:hover{
+            background-color: rgb(60, 76, 213);
+            color: lightblue;
+            transition: 0.3s;
+        }
+
+        .result{
+            font-size: 18px;
+            padding: 1rem;
+            border: 2px solid black;
+            border-radius: 2px;
+            max-width: fit-content;
+            
+            font-weight: bolder;
+            font-family: monospace
+        }
+
+
+    </style>
 </head>
 <body>
     
+    <h1>Use of Array Map Function</h1>
+    <p>[2,4,6,8,10]</p>
+    <button onclick="getSquare()">Get Square</button>
+
+    <script>
+        function getSquare(){
+            let numbers = [2,4,6,8,10];
+            let squares = numbers.map(function(a){
+                return a*a;
+            })
+
+            document.getElementById("demo").innerHTML = `Squares: ${squares.join(", ")}`;
+            document.getElementById("demo").classList.add("result");
+        }
+    </script>
+    <p id="demo"></p>
+
 </body>
 </html>

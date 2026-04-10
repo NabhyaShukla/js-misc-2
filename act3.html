@@ -3,9 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>String Operation</title>
 </head>
 <body>
+
+    <form action="">
+        <input type="text" name="" id="palindrome" placeholder="Enter a word">
+        <button onclick="checksStr(event)">Check Palindrome</button>
+    </form>
+
+    <p id="demo"></p>
     
+
+    <script>
+        function checksStr(event){
+            event.preventDefault();
+            let word = document.getElementById("palindrome").value;
+            word = word.toLowerCase();
+            let reverseWord = word.split("").reverse().join("");
+            if (word === reverseWord){
+                document.getElementById("demo").innerHTML = `${word} is a palindrome.`;
+                document.getElementById("demo").style.color = "green";
+            } else {
+                document.getElementById("demo").innerHTML = `${word} is not a palindrome.`;
+                document.getElementById("demo").style.color = "red";
+            }
+        }
+    </script>
 </body>
 </html>

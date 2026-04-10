@@ -4,8 +4,72 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+
+    <style>
+        button{
+            margin: 10px;
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: orangered;
+            color: rgb(255, 227, 227);
+            border: 2px solid whitesmoke;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        button:hover{
+            transition: 0.3s;
+            background-color: rgb(255, 227, 227);
+            color: orangered;
+        }
+
+        .result{
+            background-color: rgb(255, 92, 92);
+            padding: 1rem;
+            border: 2px solid darkred;
+            border-radius: 5px;
+            color: rgb(99, 15, 0);
+            box-shadow: 3px 3px 7px rgba(0, 0, 0, 0.3);
+           
+            transition: 0.6s ease-in-out;
+        }
+
+        p{
+            font-size: 18px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: rgb(255, 227, 227);
+        }
+
+    </style>
 </head>
 <body>
+    <p>Click the button to evaluate/execute JavaScript code/expressions.</p>
+    <button onclick="myFunction()">Try It</button>
+
+    <p id="demo"></p>
+
+    <script>
+        function myFunction(){
+            var x = 10;
+            var y = 20;
+
+            var a = eval("x + y") + "<br>";
+            var b = eval("2 * 2") + "<br>";
+            var c = eval("y - x") + "<br>";
+
+            var res = a + b + c;
+
+            document.getElementById("demo").innerHTML = res;
+            document.getElementById("demo").classList.add("result");
+        }
+    </script>
     
 </body>
 </html>

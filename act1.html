@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sort ascending and descending</title>
+</head>
+<body>
+
+    <p id="numbers">[12, 5, 8, 20, 3, 7]</p>
+    <button onclick="sortAscending(event)">Sort Ascending</button>
+    <button onclick="sortDescending(event)">Sort Descending</button>
+
+    <p id="demo1"></p>
+    <p id="demo2"></p>
+
+    <script>
+        function sortAscending(event){
+            event.preventDefault();
+            let numbers = [12, 5, 8, 20, 3, 7];
+            numbers.sort(function(a, b) {
+                return a - b;
+            });
+            document.getElementById("demo1").innerHTML = "Ascending: " + numbers.join(", ");
+        }
+
+        function sortDescending(event){
+            event.preventDefault();
+            let numbers = [12, 5, 8, 20, 3, 7];
+            numbers.sort(function(a, b) {
+                return b - a;
+            });
+            document.getElementById("demo2").innerHTML = "Descending: " + numbers.join(", ");
+
+        }
+    </script>
+</body>
+</html>
